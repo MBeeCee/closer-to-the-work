@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Closer to the Work — Manoj Cheruvathoor</title>
+<meta name="description" content="Closer to the Work: Leading the Human Side of AI Adoption. A decision-rights framework and phased change plan for organisations where AI has moved the information but not the authority. By Manoj Cheruvathoor.">
+<meta name="author" content="Manoj Cheruvathoor">
+
+<!-- Open Graph / social sharing -->
+<meta property="og:type" content="book">
+<meta property="og:title" content="Closer to the Work">
+<meta property="og:description" content="AI changes what is possible; organisational design determines what actually happens. A decision-rights framework and change plan for leaders.">
+<meta property="og:site_name" content="Closer to the Work">
+<!-- REPLACE: your live URL once the site is on GitHub Pages -->
+<meta property="og:url" content="https://example.github.io/closer-to-the-work/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+
+<style>
+/* ──────────────────────────────────────────────────────────────
+   Closer to the Work — book site
+   Design concept: the page is built as a decision register.
+   A narrow left rail carries structural metadata (tier, test
+   number, part) only where the content genuinely has it; the
+   wide right column carries the prose. Hairline rules separate
+   rows. The teal ramp encodes decision stakes: pale = low,
+   deep = high. Stamp red appears only on judgment and action.
+   ────────────────────────────────────────────────────────────── */
+
+:root{
+  --ink:#0F2027;
+  --ink-soft:#2B4149;
+  --muted:#5D7076;
+  --ground:#E8EDEE;
+  --paper:#F7F9F9;
+  --line:#C3CFD1;
+  --line-soft:#D6DEDF;
+
+  /* tier ramp: light = low stakes, deep = high stakes */
+  --t1:#C2D6D8;
+  --t2:#93B5BA;
+  --t3:#4E808A;
+  --t4:#16414B;
+
+  --stamp:#A32F23;
+  --stamp-ink:#7E2319;
+
+  --rail:11rem;
+  --gap:2.5rem;
+  --measure:62ch;
+
+  --sans:"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --serif:"Newsreader", Georgia, "Times New Roman", serif;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+
+html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+body{
+  margin:0;
+  background:var(--ground);
+  color:var(--ink);
+  font-family:var(--serif);
+  font-size:1.0625rem;
+  line-height:1.68;
+  font-optical-sizing:auto;
+  -webkit-font-smoothing:antialiased;
+}
+
+img,svg{max-width:100%;display:block}
+
+a{color:var(--stamp-ink); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.18em}
+a:hover{color:var(--stamp)}
+
+:focus-visible{outline:2.5px solid var(--stamp); outline-offset:3px}
+
+/* ── layout primitives ─────────────────────────────────────── */
+
+.wrap{max-width:66rem; margin:0 auto; padding:0 1.5rem}
+
+.row{
+  display:grid;
+  grid-template-columns:var(--rail) minmax(0,1fr);
+  gap:var(--gap);
+  align-items:start;
+}
+@media (max-width:48rem){
+  .row{grid-template-columns:1fr; gap:.65rem}
+}
+
+.rail{
+  font-family:var(--sans);
+  font-size:.8125rem;
+  font-weight:600;
+  line-height:1.4;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+  padding-top:.5rem;
+}
+.rail b{display:block; color:var(--ink); font-weight:800; font-size:1.5rem; line-height:1}
+@media (max-width:48rem){
+  .rail{padding-top:0}
+  .rail b{display:inline; font-size:1rem; margin-right:.4rem}
+}
+
+.band{border-top:1px solid var(--line); padding:3.5rem 0}
+.band--tight{padding:2.25rem 0}
+.band--paper{background:var(--paper)}
+
+/* ── type ──────────────────────────────────────────────────── */
+
+h1,h2,h3,h4{font-family:var(--sans); font-weight:800; letter-spacing:-.02em; line-height:1.04; margin:0}
+h2{font-size:clamp(1.65rem,3.6vw,2.6rem); margin-bottom:1.1rem}
+h3{font-size:1.1875rem; letter-spacing:-.01em; line-height:1.25; margin-bottom:.4rem}
+h4{font-size:1rem; font-weight:600; letter-spacing:0; margin-bottom:.3rem}
+
+p{margin:0 0 1.05em; max-width:var(--measure)}
+p:last-child{margin-bottom:0}
+
+.lede{font-size:1.1875rem; line-height:1.6}
+.small{font-size:.9375rem; color:var(--ink-soft)}
+.note{font-family:var(--sans); font-size:.8125rem; line-height:1.5; color:var(--muted)}
+
+/* ── masthead ──────────────────────────────────────────────── */
+
+.masthead{
+  position:sticky; top:0; z-index:40;
+  background:rgba(232,237,238,.93);
+  backdrop-filter:saturate(140%) blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.masthead__in{
+  max-width:66rem; margin:0 auto; padding:.7rem 1.5rem;
+  display:flex; align-items:center; gap:1.25rem;
+}
+.brand{
+  font-family:var(--sans); font-weight:800; font-size:1rem; letter-spacing:-.02em;
+  color:var(--ink); text-decoration:none; margin-right:auto; white-space:nowrap;
+}
+.brand span{color:var(--muted); font-weight:600}
+.nav{display:flex; gap:1.1rem; align-items:center}
+.nav a{
+  font-family:var(--sans); font-size:.875rem; font-weight:600; color:var(--ink-soft);
+  text-decoration:none; padding:.2rem 0; border-bottom:2px solid transparent;
+}
+.nav a:hover{color:var(--ink); border-bottom-color:var(--stamp)}
+@media (max-width:56rem){ .nav{display:none} }
+@media (max-width:34rem){
+  .masthead__in{gap:.75rem; padding-left:1rem; padding-right:1rem}
+  .brand{font-size:.9375rem; white-space:normal}
+  .brand span{display:none}
+}
+
+/* ── buttons ───────────────────────────────────────────────── */
+
+.btn{
+  display:inline-block; font-family:var(--sans); font-weight:600; font-size:.9375rem;
+  white-space:nowrap;
+  padding:.62rem 1.15rem; border-radius:2px; text-decoration:none; border:1.5px solid var(--ink);
+  color:var(--ink); background:transparent; cursor:pointer;
+  transition:background .14s ease, color .14s ease;
+}
+.btn:hover{background:var(--ink); color:var(--paper)}
+.btn--stamp{background:var(--stamp); border-color:var(--stamp); color:#FFF4F1}
+.btn--stamp:hover{background:var(--stamp-ink); border-color:var(--stamp-ink); color:#FFF4F1}
+.btn--sm{padding:.45rem .85rem; font-size:.875rem}
+.btns{display:flex; flex-wrap:wrap; gap:.7rem; align-items:center; margin-top:1.6rem}
+
+/* ── hero ──────────────────────────────────────────────────── */
+
+.hero{padding:3.5rem 0 3rem}
+.hero__title{
+  font-family:var(--sans); font-weight:800;
+  font-size:clamp(2.9rem,9.5vw,6.75rem);
+  line-height:.92; letter-spacing:-.045em; margin:0 0 1rem;
+  font-variation-settings:"opsz" 96;
+}
+.hero__sub{
+  font-family:var(--serif); font-size:clamp(1.0625rem,2.2vw,1.3125rem);
+  line-height:1.45; max-width:34ch; margin:0 0 1.35rem; color:var(--ink-soft);
+}
+.hero__by{
+  font-family:var(--sans); font-size:.9375rem; font-weight:600; letter-spacing:.01em;
+  color:var(--ink); margin:0 0 2.25rem;
+}
+.hero__by i{font-style:normal; color:var(--muted); font-weight:400}
+
+.claim{
+  font-family:var(--serif); font-size:clamp(1.25rem,2.6vw,1.6rem); line-height:1.4;
+  max-width:30ch; margin:0; border-left:3px solid var(--stamp); padding-left:1.1rem;
+}
+.claim em{font-style:italic}
+
+.hero__grid{display:grid; grid-template-columns:1.02fr .98fr; gap:3rem; align-items:center}
+@media (max-width:56rem){ .hero__grid{grid-template-columns:1fr; gap:2.25rem; align-items:start} }
+
+/* ── the approval-chain diagram ────────────────────────────── */
+
+.chain{background:var(--paper); border:1px solid var(--line); padding:1.4rem 1.4rem 1.25rem; margin:0}
+.chain svg{width:100%; height:auto}
+.chain__cap{
+  font-family:var(--sans); font-size:.8125rem; line-height:1.55; color:var(--muted);
+  margin:1rem 0 0; max-width:46ch;
+}
+.lane-label{font-family:var(--sans); font-size:11.5px; font-weight:600; fill:var(--muted)}
+.lane-label--live{fill:var(--ink); font-weight:800}
+.trail{fill:none; stroke:#7A8C92; stroke-width:1.75; stroke-dasharray:5 4}
+.marker{fill:var(--stamp)}
+.tick{font-family:var(--sans); font-size:11px; font-weight:600; fill:var(--muted)}
+
+/* one orchestrated motion: the decision goes up, waits, comes back */
+@media (prefers-reduced-motion:no-preference){
+  .trail{opacity:0; animation:appear 1.6s ease-out .5s forwards}
+  .marker{animation:travel 4.6s ease-in-out .5s forwards}
+  .chain__cap{opacity:0; animation:appear .6s ease-out 5.2s forwards}
+}
+@keyframes appear{to{opacity:1}}
+@keyframes travel{
+  0%   {transform:translate(0,0)}
+  26%  {transform:translate(100px,-104px)}
+  58%  {transform:translate(100px,-104px)}
+  86%  {transform:translate(232px,0)}
+  100% {transform:translate(232px,0)}
+}
+
+/* ── figures row (published evidence) ──────────────────────── */
+
+.figs{display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:1px solid var(--line-soft)}
+@media (max-width:48rem){ .figs{grid-template-columns:1fr} }
+.fig{padding:1.15rem 1.25rem 1.15rem 0; border-bottom:1px solid var(--line-soft)}
+.fig:not(:last-child){border-right:1px solid var(--line-soft); padding-right:1.5rem}
+@media (max-width:48rem){ .fig:not(:last-child){border-right:0; padding-right:0} }
+.fig__n{
+  font-family:var(--sans); font-weight:800; font-size:2.5rem; line-height:1;
+  letter-spacing:-.03em; font-variant-numeric:tabular-nums; display:block; margin-bottom:.35rem;
+}
+.fig p{font-size:.9375rem; line-height:1.5; margin:0; max-width:30ch}
+.fig cite{display:block; font-family:var(--sans); font-size:.75rem; font-style:normal; color:var(--muted); margin-top:.5rem}
+
+/* ── tier table ────────────────────────────────────────────── */
+
+.tiers{margin-top:1.75rem; border-top:1px solid var(--line)}
+.tier{
+  display:grid; grid-template-columns:3.25rem 13rem minmax(0,1fr) 11rem;
+  gap:1.5rem; align-items:start;
+  padding:1.3rem 0; border-bottom:1px solid var(--line-soft);
+}
+@media (max-width:60rem){
+  .tier{grid-template-columns:2.75rem minmax(0,1fr); gap:.5rem 1.1rem}
+  .tier__who{grid-column:2}
+  .tier__ex,.tier__guard{grid-column:2}
+}
+.tier__chip{
+  width:2.6rem; height:2.6rem; border-radius:2px;
+  display:grid; place-items:center;
+  font-family:var(--sans); font-weight:800; font-size:1.0625rem; color:var(--ink);
+}
+.tier--1 .tier__chip{background:var(--t1)}
+.tier--2 .tier__chip{background:var(--t2)}
+.tier--3 .tier__chip{background:var(--t3); color:#F2F7F7}
+.tier--4 .tier__chip{background:var(--t4); color:#F2F7F7}
+.tier__name{font-family:var(--sans); font-weight:800; font-size:1.0625rem; letter-spacing:-.01em; line-height:1.25}
+.tier__who{font-family:var(--sans); font-size:.8125rem; font-weight:600; color:var(--muted); margin-top:.25rem}
+.tier__ex{font-size:.9375rem; line-height:1.55; margin:0; max-width:46ch}
+.tier__guard{font-size:.875rem; line-height:1.5; color:var(--ink-soft); margin:0}
+@media (max-width:60rem){
+  .tier__guard{color:var(--muted); font-size:.8125rem}
+}
+
+/* ── numbered register rows (tests, services, topics) ──────── */
+
+.reg{border-top:1px solid var(--line); margin-top:1.5rem}
+.reg__item{
+  display:grid; grid-template-columns:2.75rem minmax(0,1fr); gap:1.5rem;
+  padding:1.15rem 0; border-bottom:1px solid var(--line-soft); align-items:baseline;
+}
+@media (max-width:40rem){
+  .reg__item{grid-template-columns:minmax(0,1fr); gap:.3rem}
+  .reg__item>div{grid-column:1}
+}
+.reg__n{
+  font-family:var(--sans); font-weight:800; font-size:1.0625rem; color:var(--stamp);
+  font-variant-numeric:tabular-nums; letter-spacing:-.02em;
+}
+.reg__q{font-family:var(--serif); font-style:italic; color:var(--muted); font-size:.9375rem; display:block; margin-top:.15rem}
+.reg__item p{font-size:.9375rem; line-height:1.55; margin:.3rem 0 0; max-width:54ch}
+
+/* ── callout ───────────────────────────────────────────────── */
+
+.callout{
+  background:var(--t4); color:#EAF1F2; padding:2rem 1.75rem; border-radius:2px;
+  max-width:46rem;
+}
+.callout h3{color:#FFF; font-size:1.5rem; margin-bottom:.6rem}
+.callout p{color:#C9D8DA; max-width:52ch; margin-bottom:0}
+.callout p+p{margin-top:.8em}
+
+/* ── audiences ─────────────────────────────────────────────── */
+
+.who{display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; margin-top:1.5rem}
+@media (max-width:56rem){ .who{grid-template-columns:1fr; gap:1.5rem} }
+.who>div{border-top:3px solid var(--ink); padding-top:.9rem}
+.who p{font-size:.9375rem; line-height:1.55; max-width:36ch}
+
+/* ── contents ──────────────────────────────────────────────── */
+
+.toc{margin-top:1.5rem}
+.toc__part{
+  font-family:var(--sans); font-weight:800; font-size:.9375rem; letter-spacing:.01em;
+  padding:1.4rem 0 .5rem; border-bottom:2px solid var(--ink);
+}
+.toc__list{list-style:none; margin:0; padding:0}
+.toc__list li{
+  display:flex; align-items:baseline; gap:.6rem;
+  padding:.5rem 0; border-bottom:1px solid var(--line-soft); font-size:.9375rem;
+}
+.toc__ch{font-family:var(--sans); font-weight:600; font-size:.8125rem; color:var(--muted); min-width:1.4rem; font-variant-numeric:tabular-nums}
+.toc__t{flex:1 1 auto}
+.toc__dots{flex:1 1 auto; border-bottom:1px dotted var(--line); transform:translateY(-.25em); min-width:1.5rem}
+.toc__p{font-family:var(--sans); font-size:.8125rem; color:var(--muted); font-variant-numeric:tabular-nums}
+
+/* ── buy ───────────────────────────────────────────────────── */
+
+.buy{display:grid; grid-template-columns:repeat(auto-fit,minmax(13rem,1fr)); gap:1.25rem; margin-top:1.5rem}
+.buy__card{background:var(--paper); border:1px solid var(--line); padding:1.25rem}
+.buy__card h4{font-family:var(--sans); font-weight:800; font-size:1rem; margin-bottom:.15rem}
+.buy__card .note{margin:0 0 .9rem}
+
+/* ── placeholders you must replace ─────────────────────────── */
+
+.todo{
+  background:#FAEFD9;
+  border:1px dashed #C08A2E;
+  color:#6B4B10;
+  font-family:var(--sans); font-size:.8125rem; font-weight:600;
+  padding:.1rem .4rem; border-radius:2px; display:inline-block;
+}
+.todo-block{
+  background:#FAEFD9; border:1px dashed #C08A2E; color:#6B4B10;
+  padding:1rem 1.1rem; border-radius:2px; font-family:var(--sans);
+  font-size:.875rem; line-height:1.55; max-width:46rem;
+}
+.todo-block strong{color:#4F3708}
+
+/* ── praise ────────────────────────────────────────────────── */
+
+.praise{display:grid; grid-template-columns:repeat(auto-fit,minmax(17rem,1fr)); gap:2rem; margin-top:1.5rem}
+.praise blockquote{margin:0; border-top:3px solid var(--line); padding-top:.9rem}
+.praise p{font-size:1.0625rem; line-height:1.55; font-style:italic; max-width:34ch}
+.praise footer{font-family:var(--sans); font-size:.8125rem; font-weight:600; color:var(--muted); margin-top:.7rem; font-style:normal}
+
+/* ── author ────────────────────────────────────────────────── */
+
+.author{display:grid; grid-template-columns:9rem minmax(0,1fr); gap:2rem; align-items:start; margin-top:1.5rem}
+@media (max-width:48rem){ .author{grid-template-columns:1fr; gap:1.25rem} }
+.monogram{
+  width:9rem; height:11.5rem; background:var(--t4); color:#EAF1F2;
+  display:grid; place-items:center; border-radius:2px;
+  font-family:var(--sans); font-weight:800; font-size:2.75rem; letter-spacing:-.04em;
+}
+
+/* ── contact form ──────────────────────────────────────────── */
+
+.form{max-width:34rem; margin-top:1.5rem}
+.field{margin-bottom:1rem}
+.field label{display:block; font-family:var(--sans); font-size:.8125rem; font-weight:600; margin-bottom:.3rem}
+.field input,.field select,.field textarea{
+  width:100%; font-family:var(--serif); font-size:1rem; color:var(--ink);
+  background:var(--paper); border:1.5px solid var(--line); border-radius:2px;
+  padding:.6rem .7rem;
+}
+.field textarea{min-height:7.5rem; resize:vertical; line-height:1.55}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--ink); outline:none}
+.field select{font-family:var(--sans); font-size:.9375rem}
+
+/* ── footer ────────────────────────────────────────────────── */
+
+.foot{border-top:1px solid var(--line); padding:2.25rem 0 3rem; color:var(--muted)}
+.foot p{font-family:var(--sans); font-size:.8125rem; line-height:1.6; max-width:48ch; margin-bottom:.5em}
+.foot a{color:var(--ink-soft)}
+
+/* skip link */
+.skip{
+  position:absolute; left:-9999px; top:0;
+  background:var(--ink); color:var(--paper); padding:.6rem 1rem; z-index:100;
+  font-family:var(--sans); font-size:.875rem; text-decoration:none;
+}
+.skip:focus{left:.5rem; top:.5rem}
+</style>
+</head>
+<body>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="masthead">
+  <div class="masthead__in">
+    <a class="brand" href="#top">Closer to the Work <span>— Manoj Cheruvathoor</span></a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#book">The book</a>
+      <a href="#framework">The framework</a>
+      <a href="#contents">Contents</a>
+      <a href="#consulting">Consulting</a>
+      <a href="#speaking">Speaking</a>
+      <a href="#author">Author</a>
+    </nav>
+    <a class="btn btn--stamp btn--sm" href="#buy">Get the book</a>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ══ HERO ══════════════════════════════════════════════════ -->
+<section id="top" class="wrap hero">
+  <div class="hero__grid">
+    <div>
+      <h1 class="hero__title">Closer<br>to the<br>Work</h1>
+      <p class="hero__sub">Leading the human side of AI adoption: decision rights, roles and the change that makes technology pay off.</p>
+      <p class="hero__by">Manoj Cheruvathoor <i>· First edition, 2026</i></p>
+      <p class="claim">AI changes what is possible. <em>Organisational design determines what actually happens.</em></p>
+      <div class="btns">
+        <a class="btn btn--stamp" href="#buy">Get the book</a>
+        <a class="btn" href="#framework">See the framework</a>
+      </div>
+    </div>
+
+    <figure class="chain">
+      <svg viewBox="0 0 440 250" role="img" aria-label="Diagram: a frontline employee can see the right answer at 09:02, sends the decision up two levels for approval, and the answer returns two days later, after the customer has left.">
+        <!-- lanes, tinted by stake: deepest at the top -->
+        <g>
+          <!-- the lane this decision belonged in all along -->
+          <rect x="112" y="178" width="320" height="36" fill="#C2D6D8" opacity=".75"/>
+
+          <line x1="112" y1="40" x2="432" y2="40" stroke="#C3CFD1" stroke-width="1"/>
+          <line x1="112" y1="92" x2="432" y2="92" stroke="#C3CFD1" stroke-width="1"/>
+          <line x1="112" y1="144" x2="432" y2="144" stroke="#C3CFD1" stroke-width="1"/>
+          <line x1="112" y1="196" x2="432" y2="196" stroke="#8FA4A9" stroke-width="1.5"/>
+
+          <text class="lane-label" x="104" y="44" text-anchor="end">Leadership</text>
+          <text class="lane-label" x="104" y="96" text-anchor="end">Director</text>
+          <text class="lane-label" x="104" y="148" text-anchor="end">Manager</text>
+          <text class="lane-label lane-label--live" x="104" y="200" text-anchor="end">Frontline</text>
+        </g>
+
+        <!-- the route the decision actually took -->
+        <path class="trail" d="M136 196 L236 92 L368 196"/>
+
+        <!-- the decision -->
+        <g class="marker" transform="translate(0,0)">
+          <circle cx="136" cy="196" r="6"/>
+        </g>
+
+        <text class="tick" x="136" y="226" text-anchor="middle">09:02</text>
+        <text class="tick" x="368" y="226" text-anchor="middle">+2 days</text>
+      </svg>
+      <figcaption class="chain__cap">A service agent could see the right answer in seconds. The approval could not. By the time it came back, the customer had gone — and nothing about the technology had failed.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ══ THE ARGUMENT ══════════════════════════════════════════ -->
+<section id="book" class="band band--paper">
+  <div class="wrap">
+    <div class="row">
+      <div class="rail">The problem</div>
+      <div>
+        <h2>Everyone can see the data. Nobody decided who gets to act on it.</h2>
+        <p class="lede">AI has put data and analysis in the hands of people at every level, so decisions <em>can</em> now be made closer to the work. Most organisations have not yet decided whether they <em>should</em> be, by whom, under what guardrails, and what happens to the people whose job used to be making those calls.</p>
+        <p>For most of the history of large organisations, authority and information travelled together. Reports flowed up, instructions flowed down, and each layer existed partly to collect and relay what the layer below knew. AI breaks that link. The data has moved down. The question is whether the decisions will follow — and the answer, in most places, is that nobody has decided.</p>
+        <p>Leaving the question open has a cost, and it is now visible in the research.</p>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:2.5rem">
+      <div class="rail">The evidence</div>
+      <div>
+        <div class="figs">
+          <div class="fig">
+            <span class="fig__n">37%</span>
+            <p>of organisations report that AI has contributed anything to their earnings — essentially unchanged in a year, while nine in ten use it regularly.</p>
+            <cite>McKinsey, The state of AI in 2026</cite>
+          </div>
+          <div class="fig">
+            <span class="fig__n">2 / 3</span>
+            <p>of employees get limited or no guidance on what to do with the time AI saves them. Most are not putting it into more valuable work.</p>
+            <cite>BCG, AI at Work 2026</cite>
+          </div>
+          <div class="fig">
+            <span class="fig__n">36%</span>
+            <p>feel adequately upskilled, even though most say AI has already changed the skills expected of them.</p>
+            <cite>BCG, AI at Work 2026</cite>
+          </div>
+        </div>
+        <p class="note" style="margin-top:1rem">None of these are technology problems. They are problems of authority, roles, incentives, trust and communication — which is good news, because leaders already know how to work on those.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ THE FRAMEWORK ═════════════════════════════════════════ -->
+<section id="framework" class="band">
+  <div class="wrap">
+    <div class="row">
+      <div class="rail">Part II</div>
+      <div>
+        <h2>Four tiers. Five tests. One accountable human.</h2>
+        <p class="lede">The book's first half is a decision-rights framework: a way to sort every recurring decision into one of four tiers, so everyone knows who decides what, who must be consulted, what guardrails apply and when to escalate.</p>
+        <p>One idea runs through it. Authority should move from <em>position and information</em> to <em>judgment and context</em> — which means decision rights move down only as fast as context and capability do. Seeing the data is not the same as understanding what a decision touches.</p>
+      </div>
+    </div>
+
+    <div class="tiers" role="table" aria-label="The four decision tiers">
+      <div class="tier tier--1" role="row">
+        <div class="tier__chip" role="cell" aria-label="Tier 1">1</div>
+        <div role="cell">
+          <div class="tier__name">Act</div>
+          <div class="tier__who">Frontline employee decides</div>
+        </div>
+        <p class="tier__ex" role="cell">Routine, reversible, low-cost decisions inside one team — reorder stock, reprioritise a queue, adjust a schedule.</p>
+        <p class="tier__guard" role="cell">Within published thresholds and playbooks. Logged automatically.</p>
+      </div>
+      <div class="tier tier--2" role="row">
+        <div class="tier__chip" role="cell" aria-label="Tier 2">2</div>
+        <div role="cell">
+          <div class="tier__name">Act and inform</div>
+          <div class="tier__who">Frontline or team lead decides</div>
+        </div>
+        <p class="tier__ex" role="cell">Moderate cost, still reversible, small spillover — pricing moves within a band, goodwill credits.</p>
+        <p class="tier__guard" role="cell">A short decision note: data used, AI input, rationale. Reviewed weekly.</p>
+      </div>
+      <div class="tier tier--3" role="row">
+        <div class="tier__chip" role="cell" aria-label="Tier 3">3</div>
+        <div role="cell">
+          <div class="tier__name">Consult, then decide</div>
+          <div class="tier__who">Manager or function head decides</div>
+        </div>
+        <p class="tier__ex" role="cell">Significant, hard to reverse, cross-functional — changing a supplier, a new process, hiring.</p>
+        <p class="tier__guard" role="cell">Written options with risks. Frontline data holders consulted first.</p>
+      </div>
+      <div class="tier tier--4" role="row">
+        <div class="tier__chip" role="cell" aria-label="Tier 4">4</div>
+        <div role="cell">
+          <div class="tier__name">Senior or leadership</div>
+          <div class="tier__who">Senior leadership decides</div>
+        </div>
+        <p class="tier__ex" role="cell">Strategic, irreversible, ethically weighty, or affecting people's jobs — including any use of AI on pay, evaluation or hiring.</p>
+        <p class="tier__guard" role="cell">Formal review, documented rationale, legal and HR in the room.</p>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:3rem">
+      <div class="rail">The tests</div>
+      <div>
+        <h3 style="font-size:1.375rem; margin-bottom:.6rem">Five tests decide where a decision sits</h3>
+        <p class="small">Every recurring decision runs through all five. The tests work like tripwires: the highest single rating sets the tier, rather than an average. A decision that is cheap and easily reversed but carries serious legal exposure still belongs high up.</p>
+        <div class="reg">
+          <div class="reg__item">
+            <div class="reg__n">1</div>
+            <div>
+              <h4>Reversibility<span class="reg__q">Can it be undone cheaply within days?</span></h4>
+            </div>
+          </div>
+          <div class="reg__item">
+            <div class="reg__n">2</div>
+            <div>
+              <h4>Financial exposure<span class="reg__q">What money is at stake, against this function's own thresholds?</span></h4>
+            </div>
+          </div>
+          <div class="reg__item">
+            <div class="reg__n">3</div>
+            <div>
+              <h4>Blast radius<span class="reg__q">Does it affect only this team, or other functions, customers, the brand?</span></h4>
+            </div>
+          </div>
+          <div class="reg__item">
+            <div class="reg__n">4</div>
+            <div>
+              <h4>Strategic or ethical weight<span class="reg__q">Does it touch strategy, livelihoods, regulatory exposure, fairness?</span></h4>
+            </div>
+          </div>
+          <div class="reg__item">
+            <div class="reg__n">5</div>
+            <div>
+              <h4>Data confidence<span class="reg__q">Is the AI output well tested for this use, or novel and unverified?</span></h4>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:3rem">
+      <div class="rail">The rule</div>
+      <div>
+        <div class="callout">
+          <h3>A human owns every decision</h3>
+          <p>AI recommends; a named person is accountable. “The model said so” is never a reason. Overriding the AI is allowed, recorded and never penalised — and an override rate close to zero is a warning sign, not a good result.</p>
+          <p>The book works through what happens when this rule is missing: a chatbot whose employer disowned its promises, accounting software that put more than 900 people in court, a risk-scoring system that brought down a government. Responsibility always ends in a person. The only choice is whether the organisation names that person before the decision, or a court does it afterwards.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="row" style="margin-top:3rem">
+      <div class="rail">Part IV</div>
+      <div>
+        <h3 style="font-size:1.375rem; margin-bottom:.6rem">Then a change plan you can run</h3>
+        <p>The second half is the programme: four phases over roughly two years, separated by three gates that must be passed before the next phase starts. Every gate has a people criterion as well as a performance one — expansion cannot proceed if employees feel less secure, however good the decisions have become.</p>
+        <p>It covers how each role changes, where freed capacity actually goes and how to measure it honestly, how people are reskilled and rewarded, what to tell them and when, and how a small steering group with frontline seats keeps watch — with the power to slow the programme down.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ WHO IT'S FOR ══════════════════════════════════════════ -->
+<section class="band band--paper">
+  <div class="wrap">
+    <div class="row">
+      <div class="rail">Readers</div>
+      <div>
+        <h2>Written for general business readers</h2>
+        <p class="lede">No code, no model architectures, no vendor comparisons. Questions about power, judgment, fairness and trust — and concrete tools for answering them.</p>
+      </div>
+    </div>
+    <div class="who">
+      <div>
+        <h3>If you lead a company or a function</h3>
+        <p>A plan you can adapt, and the four questions only leadership can answer before any of it can begin.</p>
+      </div>
+      <div>
+        <h3>If you manage in the middle</h3>
+        <p>Why your role matters more than ever, how it changes from relay to coach, and what to ask for while it does.</p>
+      </div>
+      <div>
+        <h3>If you are early in your career</h3>
+        <p>What organisations owe you as the bottom rungs of the ladder are automated away, and what replaces the apprenticeship.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ PRAISE ════════════════════════════════════════════════ -->
+<section class="band">
+  <div class="wrap">
+    <div class="row">
+      <div class="rail">Praise</div>
+      <div>
+        <h2>Early praise</h2>
+        <div class="todo-block" style="margin-bottom:1.5rem">
+          <strong>Replace this section.</strong> Three endorsement slots are set up below with placeholder text. Swap in real quotes and attributions, or delete the whole <code>&lt;section&gt;</code> until you have them — an empty praise section is better left out than filled with filler.
+        </div>
+        <div class="praise">
+          <blockquote>
+            <p>“<span class="todo">Endorsement quote 1</span>”</p>
+            <footer>Name, role, organisation</footer>
+          </blockquote>
+          <blockquote>
+            <p>“<span class="todo">Endorsement quote 2</span>”</p>
+            <footer>Name, role, organisation</footer>
+          </blockquote>
+          <blockquote>
+            <p>“<span class="todo">Endorsement quote 3</span>”</p>
+            <footer>Name, role, organisation</footer>
+          </blockquote>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTENTS ══════════════════════════════════════════════ -->
+<section id="contents" class="band band--paper">
+  <div class="wrap">
+    <div class="row">
+      <div class="rail">Contents</div>
+      <div>
+        <h2>What's in the book</h2>
+        <p>Sixteen chapters in four parts, a worked case that runs throughout, a second case from healthcare that tests the framework where the stakes are highest, and an appendix of templates you can take straight into a workshop.</p>
+
+        <div class="toc">
+          <div class="toc__part">Introduction — The Technology Is the Easy Part</div>
+          <div class="toc__part">Part I · The Shift</div>
+          <ul class="toc__list">
+            <li><span class="toc__ch">1</span><span class="toc__t">The Decision Has Moved</span><span class="toc__dots"></span><span class="toc__p">6</span></li>
+            <li><span class="toc__ch">2</span><span class="toc__t">Why AI Efforts Stall</span><span class="toc__dots"></span><span class="toc__p">12</span></li>
+            <li><span class="toc__ch">3</span><span class="toc__t">Seven Principles for the Transition</span><span class="toc__dots"></span><span class="toc__p">20</span></li>
+          </ul>
+
+          <div class="toc__part">Part II · Who Decides What</div>
+          <ul class="toc__list">
+            <li><span class="toc__ch">4</span><span class="toc__t">The Five Placement Tests</span><span class="toc__dots"></span><span class="toc__p">25</span></li>
+            <li><span class="toc__ch">5</span><span class="toc__t">The Four Tiers</span><span class="toc__dots"></span><span class="toc__p">31</span></li>
+            <li><span class="toc__ch">6</span><span class="toc__t">A Human Owns Every Decision</span><span class="toc__dots"></span><span class="toc__p">36</span></li>
+          </ul>
+
+          <div class="toc__part">Part III · The People</div>
+          <ul class="toc__list">
+            <li><span class="toc__ch">7</span><span class="toc__t">The Frontline: From Escalating to Deciding</span><span class="toc__dots"></span><span class="toc__p">43</span></li>
+            <li><span class="toc__ch">8</span><span class="toc__t">The Middle: From Relay to Coach</span><span class="toc__dots"></span><span class="toc__p">46</span></li>
+            <li><span class="toc__ch">9</span><span class="toc__t">Senior Leaders: Letting Go Without Losing Value</span><span class="toc__dots"></span><span class="toc__p">50</span></li>
+            <li><span class="toc__ch">10</span><span class="toc__t">The Lost Apprenticeship</span><span class="toc__dots"></span><span class="toc__p">54</span></li>
+          </ul>
+
+          <div class="toc__part">Part IV · Making the Change</div>
+          <ul class="toc__list">
+            <li><span class="toc__ch">11</span><span class="toc__t">The Freed-Capacity Promise</span><span class="toc__dots"></span><span class="toc__p">59</span></li>
+            <li><span class="toc__ch">12</span><span class="toc__t">Skills and Incentives</span><span class="toc__dots"></span><span class="toc__p">64</span></li>
+            <li><span class="toc__ch">13</span><span class="toc__t">Telling People the Truth</span><span class="toc__dots"></span><span class="toc__p">71</span></li>
+            <li><span class="toc__ch">14</span><span class="toc__t">Four Phases, Three Gates</span><span class="toc__dots"></span><span class="toc__p">78</span></li>
+            <li><span class="toc__ch">15</span><span class="toc__t">Risks, Metrics and Governance</span><span class="toc__dots"></span><span class="toc__p">86</span></li>
+            <li><span class="toc__ch">16</span><span class="toc__t">A Second Case: Brightwater Health</span><span class="toc__dots"></span><span class="toc__p">93</span></li>
+          </ul>
+
+          <div class="toc__part">Closing</div>
+          <ul class="toc__list">
+            <li><span class="toc__ch"></span><span class="toc__t">Conclusion — The Questions Only Leadership Can Answer</span><span class="toc__dots"></span><span class="toc__p">100</span></li>
+            <li><span class="toc__ch"></span><span class="toc__t">Appendix — The Practitioner's Toolkit</span><span class="toc__dots"></span><span class="toc__p">103</span></li>
+            <li><span class="toc__ch"></span><span class="toc__t">Notes and Sources</span><span class="toc__dots"></span><span class="toc__p">107</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BUY ═══════════════════════════════════════════════════ -->
+<section id="buy" class="band">
+  <div class="wrap">
+    <div class="row">
+      <div class="rail">Order</div>
+      <div>
+        <h2>Get the book</h2>
+        <p class="lede">Available now in paperback and ebook.</p>
+
+        <div class="todo-block" style="margin-top:1.25rem">
+          <strong>Replace the four links below</strong> with your real retailer URLs. Each <code>href="#"</code> in this section is a placeholder — search the page for <code>REPLACE-LINK</code>. Delete any format or retailer you are not selling through.
+        </div>
+
+        <div class="buy">
+          <div class="buy__card">
+            <h4>Paperback</h4>
+            <p class="note">Print edition</p>
+            <!-- REPLACE-LINK: Amazon paperback URL -->
+            <a class="btn btn--stamp btn--sm" href="#">Buy on Amazon</a>
+          </div>
+          <div class="buy__card">
+            <h4>Ebook</h4>
+            <p class="note">Kindle and other readers</p>
+            <!-- REPLACE-LINK: Kindle URL -->
+            <a class="btn btn--sm" href="#">Buy for Kindle</a>
+          </div>
+          <div class="buy__card">
+            <h4>Other retailers</h4>
+            <p class="note">Flipkart, Barnes &amp; Noble, Kobo</p>
+            <!-- REPLACE-LINK: other retailer URL -->
+            <a class="btn btn--sm" href="#">See all retailers</a>
+          </div>
+          <div class="buy__card">
+            <h4>Bulk orders</h4>
+            <p class="note">Leadership teams and workshops</p>
+            <a class="btn btn--sm" href="#contact">Enquire about bulk</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONSULTING ════════════════════════════════════════════ -->
+<section id="consulting" class="band band--paper">
+  <div class="wrap">
+    <div class="row">
+      <div class="rail">Advisory</div>
+      <div>
+        <h2>Bring the framework into your organisation</h2>
+        <p class="lede">The book is a method, not a manifesto. These are the engagements that put it to work — run with your decisions, your thresholds and your people, not a template.</p>
+
+        <div class="reg">
+          <div class="reg__item">
+            <div class="reg__n">01</div>
+            <div>
+              <h3>Decision-rights mapping</h3>
+              <p>A workshop with the people who make, approve and are affected by the decisions in one function. We list the recurring decisions, run each through the five tests, and leave you with a published register: who decides what, who is consulted, what the guardrails are, when to escalate.</p>
+            </div>
+          </div>
+          <div class="reg__item">
+            <div class="reg__n">02</div>
+            <div>
+              <h3>Freed-capacity diagnostic</h3>
+              <p>An honest measure of the time your AI tools have actually released — net of the checking and correcting they created — and a quarterly reinvestment plan your teams propose and leadership approves, with outcomes you can report.</p>
+            </div>
+          </div>
+          <div class="reg__item">
+            <div class="reg__n">03</div>
+            <div>
+              <h3>Change programme design</h3>
+              <p>Your four phases and three gates: pilot selection, baseline metrics, gate criteria, the jobs stance, the communication rhythm, and the one-page dashboard your steering group will actually use.</p>
+            </div>
+          </div>
+          <div class="reg__item">
+            <div class="reg__n">04</div>
+            <div>
+              <h3>Manager and leader coaching</h3>
+              <p>The hardest shift in the book. Middle managers moving from approving decisions to coaching decision quality; senior leaders letting go of routine calls without losing value. Delivered as practice on real cases, not a workshop.</p>
+            </div>
+          </div>
+          <div class="reg__item">
+            <div class="reg__n">05</div>
+            <div>
+              <h3>Governance and ethics review</h3>
+              <p>A review of where AI already touches people's jobs, pay or evaluation in your organisation, against Tier 4 standards and the oversight obligations now arriving in regulation.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="btns">
+          <a class="btn btn--stamp" href="#contact">Enquire about consulting</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ SPEAKING ══════════════════════════════════════════════ -->
+<section id="speaking" class="band">
+  <div class="wrap">
+    <div class="row">
+      <div class="rail">Speaking</div>
+      <div>
+        <h2>Talks and seminars</h2>
+        <p class="lede">Keynotes and leadership sessions for conferences, board offsites, universities and internal leadership programmes.</p>
+
+        <div class="reg">
+          <div class="reg__item">
+            <div class="reg__n">—</div>
+            <div>
+              <h3>When Machines Think, Who Leads?</h3>
+              <p>The question Stanislav Petrov faced in a Soviet bunker in 1983, and why it is now a daily question for every organisation. What is left for leaders when the machine does the analysing. Delivered as a seminar talk at Pondicherry University.</p>
+            </div>
+          </div>
+          <div class="reg__item">
+            <div class="reg__n">—</div>
+            <div>
+              <h3>The Freed-Capacity Promise</h3>
+              <p>Why time released by AI quietly disappears into busywork or gets read as a prelude to layoffs — and how to decide where it goes before it is freed, then report on whether you kept the promise.</p>
+            </div>
+          </div>
+          <div class="reg__item">
+            <div class="reg__n">—</div>
+            <div>
+              <h3>The Lost Apprenticeship</h3>
+              <p>Judgment is learned by doing routine work. AI is taking that work. A session for leadership teams on where the next generation of experienced people will come from, and what to build instead.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="btns">
+          <a class="btn btn--stamp" href="#contact">Enquire about speaking</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ AUTHOR ════════════════════════════════════════════════ -->
+<section id="author" class="band band--paper">
+  <div class="wrap">
+    <div class="row">
+      <div class="rail">Author</div>
+      <div>
+        <h2>Manoj Cheruvathoor</h2>
+        <div class="author">
+          <!-- REPLACE: swap this monogram for your author photo.
+               <img src="author.jpg" alt="Manoj Cheruvathoor" style="border-radius:2px"> -->
+          <div class="monogram" aria-hidden="true">MC</div>
+          <div>
+            <p>A technology executive and digital transformation leader with more than 22 years of experience helping organisations put new technology to work. He has led enterprise transformation programmes for Fortune 500 companies, government bodies, universities, banks and fast-growing technology firms across Asia, the Middle East, Europe and North America.</p>
+            <p>As Associate CIO at an international university in the Middle East, he advised the CEO and board on digital strategy, led a 40-strong IT organisation, and introduced cloud platforms and AI-driven analytics for real-time decision support. As Director of IT for Business Applications at Freshworks, a global software company of more than 6,000 people, he deployed AI-powered automation. He now leads a $5 million global Oracle Cloud ERP transformation at a leading supply chain solutions company, where change management, champion networks and stakeholder alignment matter as much as the technology.</p>
+            <p>Before entering the technology industry, he served as a commissioned officer in the Indian Air Force, retiring as a Squadron Leader — where he learned what it means to make, and own, decisions under pressure.</p>
+            <p class="small">MBA in Human Resources, Symbiosis Institute of Business Management. Master's in Electronics, Bharathiar University. Certified Project Management Professional. Chief Digital Transformation Officer Programme, IIM Indore, 2026.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CONTACT ═══════════════════════════════════════════════ -->
+<section id="contact" class="band">
+  <div class="wrap">
+    <div class="row">
+      <div class="rail">Contact</div>
+      <div>
+        <h2>Get in touch</h2>
+        <p class="lede">For consulting, speaking, bulk orders, media or anything else about the book.</p>
+
+        <div class="todo-block" style="margin-top:1.25rem">
+          <strong>Make this form work.</strong> GitHub Pages serves static files only, so the form needs a free third-party handler. Sign up at <a href="https://formspree.io">formspree.io</a>, create a form, and paste its endpoint into the <code>action</code> attribute below, replacing <code>YOUR_FORM_ID</code>. Until then the email link underneath is the working route — replace that address too.
+        </div>
+
+        <!-- REPLACE: Formspree endpoint -->
+        <form class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+          <div class="field">
+            <label for="name">Your name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <label for="org">Organisation</label>
+            <input id="org" name="organisation" type="text" autocomplete="organization">
+          </div>
+          <div class="field">
+            <label for="topic">What is this about?</label>
+            <select id="topic" name="topic">
+              <option>Consulting</option>
+              <option>Speaking</option>
+              <option>Bulk orders</option>
+              <option>Media or review copy</option>
+              <option>Something else</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" required></textarea>
+          </div>
+          <button class="btn btn--stamp" type="submit">Send enquiry</button>
+        </form>
+
+        <!-- REPLACE: your real email address, here and in the footer -->
+        <p class="note" style="margin-top:1.25rem">Or email directly: <a href="mailto:you@yourdomain.com">you@yourdomain.com</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><strong>Closer to the Work: Leading the Human Side of AI Adoption</strong> — Manoj Cheruvathoor. First edition, 2026.</p>
+    <p>© 2026 Manoj Cheruvathoor. All rights reserved.</p>
+    <p>The organisations and people in the illustrative cases in this book are composites created for teaching purposes. Real companies and studies are named only where the information comes from published sources, listed in the book's Notes. The book offers general guidance on organisational practice; it is not legal, financial or employment advice.</p>
+    <!-- REPLACE: your email and any social links you want -->
+    <p><a href="mailto:you@yourdomain.com">you@yourdomain.com</a></p>
+  </div>
+</footer>
+
+<script>
+// Highlight the section currently in view in the masthead nav.
+(function(){
+  var links = Array.prototype.slice.call(document.querySelectorAll('.nav a[href^="#"]'));
+  var targets = links.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if(!('IntersectionObserver' in window) || !targets.length) return;
+
+  var seen = new Map();
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ seen.set(e.target, e.intersectionRatio); });
+    var best = null, bestRatio = 0;
+    seen.forEach(function(ratio, el){ if(ratio > bestRatio){ bestRatio = ratio; best = el; } });
+    links.forEach(function(a){
+      var on = best && a.getAttribute('href') === '#' + best.id;
+      a.style.color = on ? 'var(--ink)' : '';
+      a.style.borderBottomColor = on ? 'var(--stamp)' : 'transparent';
+    });
+  }, { threshold:[0, .15, .35, .6] });
+
+  targets.forEach(function(t){ io.observe(t); });
+})();
+</script>
+
+</body>
+</html>
