@@ -332,29 +332,6 @@ p:last-child{margin-bottom:0}
 .buy__card h4{font-family:var(--sans); font-weight:800; font-size:1rem; margin-bottom:.15rem}
 .buy__card .note{margin:0 0 .9rem}
 
-/* ── placeholders you must replace ─────────────────────────── */
-
-.todo{
-  background:#FAEFD9;
-  border:1px dashed #C08A2E;
-  color:#6B4B10;
-  font-family:var(--sans); font-size:.8125rem; font-weight:600;
-  padding:.1rem .4rem; border-radius:2px; display:inline-block;
-}
-.todo-block{
-  background:#FAEFD9; border:1px dashed #C08A2E; color:#6B4B10;
-  padding:1rem 1.1rem; border-radius:2px; font-family:var(--sans);
-  font-size:.875rem; line-height:1.55; max-width:46rem;
-}
-.todo-block strong{color:#4F3708}
-
-/* ── praise ────────────────────────────────────────────────── */
-
-.praise{display:grid; grid-template-columns:repeat(auto-fit,minmax(17rem,1fr)); gap:2rem; margin-top:1.5rem}
-.praise blockquote{margin:0; border-top:3px solid var(--line); padding-top:.9rem}
-.praise p{font-size:1.0625rem; line-height:1.55; font-style:italic; max-width:34ch}
-.praise footer{font-family:var(--sans); font-size:.8125rem; font-weight:600; color:var(--muted); margin-top:.7rem; font-style:normal}
-
 /* ── author ────────────────────────────────────────────────── */
 
 .author{display:grid; grid-template-columns:9rem minmax(0,1fr); gap:2rem; align-items:start; margin-top:1.5rem}
@@ -642,35 +619,6 @@ p:last-child{margin-bottom:0}
   </div>
 </section>
 
-<!-- ══ PRAISE ════════════════════════════════════════════════ -->
-<section class="band">
-  <div class="wrap">
-    <div class="row">
-      <div class="rail">Praise</div>
-      <div>
-        <h2>Early praise</h2>
-        <div class="todo-block" style="margin-bottom:1.5rem">
-          <strong>Replace this section.</strong> Three endorsement slots are set up below with placeholder text. Swap in real quotes and attributions, or delete the whole <code>&lt;section&gt;</code> until you have them — an empty praise section is better left out than filled with filler.
-        </div>
-        <div class="praise">
-          <blockquote>
-            <p>“<span class="todo">Endorsement quote 1</span>”</p>
-            <footer>Name, role, organisation</footer>
-          </blockquote>
-          <blockquote>
-            <p>“<span class="todo">Endorsement quote 2</span>”</p>
-            <footer>Name, role, organisation</footer>
-          </blockquote>
-          <blockquote>
-            <p>“<span class="todo">Endorsement quote 3</span>”</p>
-            <footer>Name, role, organisation</footer>
-          </blockquote>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ══ CONTENTS ══════════════════════════════════════════════ -->
 <section id="contents" class="band band--paper">
   <div class="wrap">
@@ -735,33 +683,21 @@ p:last-child{margin-bottom:0}
         <h2>Get the book</h2>
         <p class="lede">Available now in paperback and ebook.</p>
 
-        <div class="todo-block" style="margin-top:1.25rem">
-          <strong>Replace the four links below</strong> with your real retailer URLs. Each <code>href="#"</code> in this section is a placeholder — search the page for <code>REPLACE-LINK</code>. Delete any format or retailer you are not selling through.
-        </div>
-
         <div class="buy">
           <div class="buy__card">
             <h4>Paperback</h4>
             <p class="note">Print edition</p>
-            <!-- REPLACE-LINK: Amazon paperback URL -->
-            <a class="btn btn--stamp btn--sm" href="#">Buy on Amazon</a>
+            <a class="btn btn--stamp btn--sm" href="https://amzn.in/d/0bM4FuQI">Buy on Amazon</a>
           </div>
           <div class="buy__card">
             <h4>Ebook</h4>
-            <p class="note">Kindle and other readers</p>
-            <!-- REPLACE-LINK: Kindle URL -->
-            <a class="btn btn--sm" href="#">Buy for Kindle</a>
+            <p class="note">Read on any device</p>
+            <a class="btn btn--sm" href="https://notionpress.com/in/read/closer-to-the-work">Buy the ebook</a>
           </div>
           <div class="buy__card">
             <h4>Other retailers</h4>
-            <p class="note">Flipkart, Barnes &amp; Noble, Kobo</p>
-            <!-- REPLACE-LINK: other retailer URL -->
-            <a class="btn btn--sm" href="#">See all retailers</a>
-          </div>
-          <div class="buy__card">
-            <h4>Bulk orders</h4>
-            <p class="note">Leadership teams and workshops</p>
-            <a class="btn btn--sm" href="#contact">Enquire about bulk</a>
+            <p class="note">Direct from the publisher</p>
+            <a class="btn btn--sm" href="https://notionpress.com/in/read/closer-to-the-work">Notion Press</a>
           </div>
         </div>
       </div>
@@ -897,12 +833,11 @@ p:last-child{margin-bottom:0}
         <h2>Get in touch</h2>
         <p class="lede">For consulting, speaking, bulk orders, media or anything else about the book.</p>
 
-        <div class="todo-block" style="margin-top:1.25rem">
-          <strong>Make this form work.</strong> GitHub Pages serves static files only, so the form needs a free third-party handler. Sign up at <a href="https://formspree.io">formspree.io</a>, create a form, and paste its endpoint into the <code>action</code> attribute below, replacing <code>YOUR_FORM_ID</code>. Until then the email link underneath is the working route — replace that address too.
-        </div>
-
-        <!-- REPLACE: Formspree endpoint -->
-        <form class="form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+        <form class="form" action="https://formspree.io/f/xaeozyyq" method="POST">
+          <!-- Labels the email Formspree sends you, so enquiries are easy to spot -->
+          <input type="hidden" name="_subject" value="Closer to the Work — website enquiry">
+          <!-- Spam trap: bots fill hidden fields, people don't. Formspree discards anything that fills it -->
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
           <div class="field">
             <label for="name">Your name</label>
             <input id="name" name="name" type="text" autocomplete="name" required>
@@ -932,8 +867,7 @@ p:last-child{margin-bottom:0}
           <button class="btn btn--stamp" type="submit">Send enquiry</button>
         </form>
 
-        <!-- REPLACE: your real email address, here and in the footer -->
-        <p class="note" style="margin-top:1.25rem">Or email directly: <a href="mailto:you@yourdomain.com">you@yourdomain.com</a></p>
+        <p class="note" style="margin-top:1.25rem">Every enquiry goes straight to the author.</p>
       </div>
     </div>
   </div>
@@ -946,8 +880,7 @@ p:last-child{margin-bottom:0}
     <p><strong>Closer to the Work: Leading the Human Side of AI Adoption</strong> — Manoj Cheruvathoor. First edition, 2026.</p>
     <p>© 2026 Manoj Cheruvathoor. All rights reserved.</p>
     <p>The organisations and people in the illustrative cases in this book are composites created for teaching purposes. Real companies and studies are named only where the information comes from published sources, listed in the book's Notes. The book offers general guidance on organisational practice; it is not legal, financial or employment advice.</p>
-    <!-- REPLACE: your email and any social links you want -->
-    <p><a href="mailto:you@yourdomain.com">you@yourdomain.com</a></p>
+    <p><a href="#contact">Contact</a></p>
   </div>
 </footer>
 
