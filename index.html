@@ -345,6 +345,8 @@ p:last-child{margin-bottom:0}
 /* ── contact form ──────────────────────────────────────────── */
 
 .form{max-width:34rem; margin-top:1.5rem}
+.form__legend{font-family:var(--sans); font-size:.8125rem; color:var(--muted); margin:0 0 1.1rem}
+.req{color:var(--stamp); font-weight:800; margin-left:.2em}
 .field{margin-bottom:1rem}
 .field label{display:block; font-family:var(--sans); font-size:.8125rem; font-weight:600; margin-bottom:.3rem}
 .field input,.field select,.field textarea{
@@ -838,12 +840,13 @@ p:last-child{margin-bottom:0}
           <input type="hidden" name="_subject" value="Closer to the Work — website enquiry">
           <!-- Spam trap: bots fill hidden fields, people don't. Formspree discards anything that fills it -->
           <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none">
+          <p class="form__legend">Fields marked <span class="req" aria-hidden="true">*</span> are required.</p>
           <div class="field">
-            <label for="name">Your name</label>
+            <label for="name">Your name<span class="req" aria-hidden="true">*</span></label>
             <input id="name" name="name" type="text" autocomplete="name" required>
           </div>
           <div class="field">
-            <label for="email">Email</label>
+            <label for="email">Email<span class="req" aria-hidden="true">*</span></label>
             <input id="email" name="email" type="email" autocomplete="email" required>
           </div>
           <div class="field">
@@ -861,7 +864,7 @@ p:last-child{margin-bottom:0}
             </select>
           </div>
           <div class="field">
-            <label for="message">Message</label>
+            <label for="message">Message<span class="req" aria-hidden="true">*</span></label>
             <textarea id="message" name="message" required></textarea>
           </div>
           <button class="btn btn--stamp" type="submit">Send enquiry</button>
